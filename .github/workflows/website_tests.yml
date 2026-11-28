@@ -1,7 +1,7 @@
 name: Static site validation
 on:
   push:
-    branches: [master, 'codex/**']
+    branches: [master]
   pull_request:
 permissions:
   contents: read

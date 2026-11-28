@@ -28,7 +28,7 @@ Connect `Spaceface16518/website` at the repository root. Use `master` as the pro
 | Build setting | Production | Pull request / branch preview |
 | --- | --- | --- |
 | Build command | `npm run check && npm run build` | `npm run check && npm run build` |
-| Deploy command | `npx wrangler deploy` | `npx wrangler preview` |
+| Deploy command | `npx --no-install wrangler deploy --config wrangler.json` | `npx --no-install wrangler preview --config wrangler.json` |
 | Dependency and build cache | Enabled | Enabled |
 
 Cloudflare posts the build result and preview link to same-repository pull requests. GitHub Actions runs the local browser and routing tests on pull requests, including forks. The [Cloudflare Git integration guide](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/) describes provider access and branch behavior.
