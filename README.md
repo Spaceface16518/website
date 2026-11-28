@@ -21,4 +21,4 @@ The target is an assets-only Worker named `amrit-rathie-website`. The [Worker co
 
 For a manual release, run `npx cf auth login` and then `npm run deploy`. For Cloudflare Workers Builds, use the repository root, Node 22.23 or later in the 22.x line, `npm run build` as the build command, and `npx cf deploy ./dist` as the deploy command.
 
-At cutover, verify the Worker URL, then attach `www.amritr.xyz` under the Worker’s **Domains & Routes**. Once the custom domain serves the new site, disconnect the old Vercel Git integration to stop its automatic builds. [Cloudflare static directory deployment](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory)
+At cutover, verify the Worker URL, then attach `www.amritr.xyz` under the Worker’s **Domains & Routes**. The Vercel config disables automatic Git deployments for the migrated code. After cutover, the old integration can be disconnected. [Cloudflare static directory deployment](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory)
