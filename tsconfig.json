@@ -1,1 +1,13 @@
-{"extends":"astro/tsconfigs/strict"}
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    "skipLibCheck": true
+  },
+  "include": ["src", "scripts", "playwright.config.ts", "tests"]
+}

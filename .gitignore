@@ -1,6 +1,13 @@
-node_modules
+node_modules/
 dist/
+.cloudflare/
+.wrangler/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
 .astro/
 .vercel/
 .DS_Store
 qa/
+test-results/
