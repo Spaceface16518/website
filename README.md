@@ -17,8 +17,18 @@ Biographical content, projects, and work history live in [src/data/profile.ts](s
 
 ## Cloudflare deployment
 
-The target is an assets-only Worker named `amrit-rathie-website`. The [Worker config](cloudflare.config.ts) selects custom 404 handling. The [redirect rules](public/_redirects) preserve the legacy about link and the [header rules](public/_headers) apply to static responses.
+Wrangler deploys the contents of `dist/` to the assets-only Worker `amrit-rathie-website`. The [Wrangler config](wrangler.json) enables a public Workers URL, custom 404s, and isolated branch previews. Run `npm run deploy` for a manual production release or `npm run deploy:preview` for a preview of the current branch.
 
-For a manual release, run `npx cf auth login` and then `npm run deploy`. For Cloudflare Workers Builds, use the repository root, Node 22.23 or later in the 22.x line, `npm run build` as the build command, and `npx cf deploy ./dist` as the deploy command.
+The HTML, error responses, and original `/favicon.svg` require revalidation. An unchanged page can return HTTP 304 using its ETag. Each document references a content-hashed favicon with a one-year immutable cache lifetime. The build generates the exact cache rule for that URL, so missing assets can be requested again after a new deployment.
 
-At cutover, verify the Worker URL, then attach `www.amritr.xyz` under the Worker’s **Domains & Routes**. The Vercel config disables automatic Git deployments for the migrated code. After cutover, the old integration can be disconnected. [Cloudflare static directory deployment](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory)
+### Workers Builds
+
+Connect `Spaceface16518/website` at the repository root. Use `master` as the production branch and enable non-production branch builds. The commands below use the pinned Wrangler version and the Node version from `.nvmrc`.
+
+| Build setting | Production | Pull request / branch preview |
+| --- | --- | --- |
+| Build command | `npm run check && npm run build` | `npm run check && npm run build` |
+| Deploy command | `npx wrangler deploy` | `npx wrangler preview` |
+| Dependency and build cache | Enabled | Enabled |
+
+Cloudflare posts the build result and preview link to same-repository pull requests. GitHub Actions runs the local browser and routing tests on pull requests, including forks. The [Cloudflare Git integration guide](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/) describes provider access and branch behavior.

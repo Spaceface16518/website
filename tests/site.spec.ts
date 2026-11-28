@@ -12,6 +12,7 @@ test('the deployable pages contain their content and ship zero JavaScript', asyn
   ] as const) {
     const response = await request.get(path);
     expect(response.status()).toBe(status);
+    expect(response.headers()['cache-control']).toBe('public, max-age=0, must-revalidate');
     expect(response.headers()['x-content-type-options']).toBe('nosniff');
     expect(response.headers()['referrer-policy']).toBe('strict-origin-when-cross-origin');
     const html = await response.text();
@@ -22,6 +23,26 @@ test('the deployable pages contain their content and ship zero JavaScript', asyn
       expect(html).toContain('This page has moved on.');
     }
   }
+});
+
+test('only the content-addressed favicon gets a year of browser caching', async ({ page, request }) => {
+  await page.goto('/');
+  const iconPath = await page.locator('link[rel="icon"]').getAttribute('href');
+  expect(iconPath).toMatch(/^\/favicon-[0-9a-f]{16}\.svg$/);
+  const icon = await request.get(iconPath!);
+  expect(icon.status()).toBe(200);
+  expect(icon.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+
+  const stableIcon = await request.get('/favicon.svg');
+  expect(stableIcon.status()).toBe(200);
+  expect(await stableIcon.body()).toEqual(await icon.body());
+  expect(stableIcon.headers()['cache-control']).toBe('public, max-age=0, must-revalidate');
+
+  const homepage = await request.get('/');
+  const etag = homepage.headers().etag;
+  expect(etag).toBeTruthy();
+  const revalidated = await request.get('/', { headers: { 'If-None-Match': etag } });
+  expect(revalidated.status()).toBe(304);
 });
 
 test('legacy about links redirect permanently to the about section', async ({ request }) => {

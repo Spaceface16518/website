@@ -9,5 +9,5 @@
     "jsxImportSource": "@solidjs/web",
     "skipLibCheck": true
   },
-  "include": ["src", "scripts", "cloudflare.config.ts", "playwright.config.ts", "tests"]
+  "include": ["src", "scripts", "playwright.config.ts", "tests"]
 }

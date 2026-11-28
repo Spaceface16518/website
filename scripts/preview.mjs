@@ -1,5 +1,5 @@
 import { Miniflare } from 'miniflare';
-import config from '../cloudflare.config.ts';
+import config from '../wrangler.json' with { type: 'json' };
 
 if (process.argv.includes('--build')) await import('./build.tsx');
 
@@ -11,7 +11,14 @@ const preview = new Miniflare({
     {
       // Miniflare requires a script slot even when its assets service handles every URL.
       legacy: { serviceWorkerScript: "addEventListener('fetch', () => {});" },
-      config: { ...config.worker, assets: { ...config.worker.assets, directory: 'dist' } },
+      config: {
+        name: config.name,
+        compatibilityDate: config.compatibility_date,
+        assets: {
+          directory: config.assets.directory,
+          notFoundHandling: config.assets.not_found_handling,
+        },
+      },
     },
   ],
 });

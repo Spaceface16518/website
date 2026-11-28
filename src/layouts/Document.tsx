@@ -4,6 +4,7 @@ import { profile } from '../data/profile.ts';
 interface DocumentProps {
   title: string;
   css: string;
+  favicon: string;
   children: JSX.Element;
 }
 
@@ -18,7 +19,7 @@ export default function Document(props: DocumentProps) {
         <meta property="og:title" content={props.title} />
         <meta property="og:description" content={profile.intro} />
         <meta property="og:type" content="website" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" type="image/svg+xml" href={props.favicon} />
         <title>{props.title}</title>
         <style innerHTML={props.css} />
       </head>

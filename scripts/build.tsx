@@ -1,4 +1,5 @@
-import { cp, readFile, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { appendFile, cp, readFile, rm, writeFile } from 'node:fs/promises';
 import { transform } from 'lightningcss';
 import { renderToString } from '@solidjs/web';
 import Document from '../src/layouts/Document.tsx';
@@ -19,6 +20,17 @@ const baseCSS = await readFile('src/styles/base.css', 'utf8');
 await rm('dist', { recursive: true, force: true });
 await cp('public', 'dist', { recursive: true });
 
+// Only this content-addressed URL gets the immutable browser cache policy.
+const icon = await readFile('dist/favicon.svg');
+const digest = createHash('sha256').update(icon).digest('hex').slice(0, 16);
+const favicon = `/favicon-${digest}.svg`;
+await writeFile(`dist${favicon}`, icon);
+await appendFile('dist/_headers', `
+${favicon}
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+`);
+
 for (const { filename, title, css, Page } of pages) {
   const pageCSS = await readFile(`src/styles/${css}.css`, 'utf8');
   const styles = transform({
@@ -28,7 +40,7 @@ for (const { filename, title, css, Page } of pages) {
   }).code.toString();
   const html = renderToString(
     () => (
-      <Document title={title} css={styles}>
+      <Document title={title} css={styles} favicon={favicon}>
         <Page />
       </Document>
     ),

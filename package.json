@@ -7,23 +7,24 @@
     "node": ">=22.23.0 <23"
   },
   "scripts": {
-    "dev": "node --watch-path=src --watch-path=public --watch-path=scripts --watch-path=cloudflare.config.ts --import ./scripts/solid-jsx.mjs scripts/preview.mjs --build",
+    "dev": "node --watch-path=src --watch-path=public --watch-path=scripts --watch-path=wrangler.json --import ./scripts/solid-jsx.mjs scripts/preview.mjs --build",
     "build": "node --import ./scripts/solid-jsx.mjs scripts/build.tsx",
     "preview": "node scripts/preview.mjs",
     "check": "tsc --noEmit",
-    "deploy:check": "npm run build && cf deploy ./dist --dry-run",
-    "deploy": "npm run build && cf deploy ./dist",
-    "test": "npm run build && playwright test"
+    "deploy:check": "npm run build && wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy",
+    "test": "npm run build && playwright test",
+    "deploy:preview": "npm run build && wrangler preview"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@solidjs/compiler": "2.0.3",
     "@solidjs/web": "2.0.4",
     "@types/node": "^22.19.0",
-    "cf": "1.0.0-rc.6",
     "lightningcss": "1.33.0",
-    "miniflare": "5.20261123.1-beta",
+    "miniflare": "5.20261127.0-beta",
     "solid-js": "2.0.4",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "wrangler": "4.169.0"
   }
 }
