@@ -1,6 +1,8 @@
-node_modules
+node_modules/
 dist/
+.cloudflare/
 .astro/
 .vercel/
 .DS_Store
 qa/
+test-results/

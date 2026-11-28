@@ -1,0 +1,11 @@
+main {
+  max-width: 650px;
+  margin: 15vh auto;
+  padding: 32px;
+  font-family: system-ui;
+  line-height: 1.7;
+}
+h1 {
+  font-size: 3rem;
+  line-height: 1.1;
+}

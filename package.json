@@ -4,19 +4,26 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": "22.x"
+    "node": ">=22.23.0 <23"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check"
-  },
-  "dependencies": {
-    "astro": "7.3.2"
+    "dev": "node --watch-path=src --watch-path=public --watch-path=scripts --watch-path=cloudflare.config.ts --import ./scripts/solid-jsx.mjs scripts/preview.mjs --build",
+    "build": "node --import ./scripts/solid-jsx.mjs scripts/build.tsx",
+    "preview": "node scripts/preview.mjs",
+    "check": "tsc --noEmit",
+    "deploy:check": "npm run build && cf deploy ./dist --dry-run",
+    "deploy": "npm run build && cf deploy ./dist",
+    "test": "npm run build && playwright test"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
-    "typescript": "^5.9.3"
+    "@playwright/test": "1.65.1",
+    "@solidjs/compiler": "2.0.3",
+    "@solidjs/web": "2.0.4",
+    "@types/node": "^22.19.0",
+    "cf": "1.0.0-rc.6",
+    "lightningcss": "1.33.0",
+    "miniflare": "5.20261123.1-beta",
+    "solid-js": "2.0.4",
+    "typescript": "~5.9.3"
   }
 }
